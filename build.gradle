@@ -1,0 +1,68 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+group = 'tech.chron0'
+base.archivesName = 'discord-social-sdk'
+version = '0.1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+    withJavadocJar()
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    api 'net.java.dev.jna:jna:5.16.0'
+    api 'net.java.dev.jna:jna-platform:5.16.0'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(Javadoc).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            from components.java
+            pom {
+                name = 'Discord Social SDK for Java'
+                description = 'JNA-based Java bindings for the Discord Social SDK'
+                url = 'https://github.com/jondmarien/DiscordSocialSDK-Java'
+                licenses {
+                    license {
+                        name = 'MIT License'
+                        url = 'https://opensource.org/licenses/MIT'
+                    }
+                }
+                developers {
+                    developer {
+                        id = 'jondmarien'
+                        name = 'Jon D. Marien'
+                    }
+                }
+                scm {
+                    connection = 'scm:git:git://github.com/jondmarien/DiscordSocialSDK-Java.git'
+                    url = 'https://github.com/jondmarien/DiscordSocialSDK-Java'
+                }
+            }
+        }
+    }
+}
